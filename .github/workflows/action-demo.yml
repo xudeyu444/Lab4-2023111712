@@ -24,4 +24,14 @@ jobs:
             ${{ runner.os }}-m2-
 
       - name: Run tests with Maven
-        run: mvn -B test --file pom.xml
+        run: mvn -B test --file pom.xml -DfailIfNoTests=true
+
+      - name: Publish JUnit test details
+        if: always()
+        run: |
+          {
+            echo '### Maven test results'
+            echo '~~~text'
+            grep -hE '^(Test set:|Tests run:|org.junit.ComparisonFailure:)' target/surefire-reports/*.txt
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
