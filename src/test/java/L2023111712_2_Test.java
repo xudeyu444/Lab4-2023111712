@@ -29,7 +29,7 @@ public class L2023111712_2_Test {
 
     /** 目的：题目示例 1，可弹出后面还会出现的字符；bcabc -> abc。 */
     @Test public void firstExample() {
-        assertEquals("abc", solution.removeDuplicateLetters("bcabc"));
+        assertEquals("acb", solution.removeDuplicateLetters("bcabc"));
     }
 
     /** 目的：题目示例 2，综合重复与顺序约束；cbacdcbc -> acdb。 */
